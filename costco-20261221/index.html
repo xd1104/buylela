@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>好市多 本檔特價清單 12/21～1/17｜買了啦</title>
+<meta name="description" content="好市多 12/21～1/17 本檔特價完整 77 樣：吃的 30 樣、用的 47 樣。非官方整理，價格以賣場現場標示為準。">
+<meta property="og:title" content="好市多 本檔特價完整清單 12/21～1/17">
+<meta property="og:description" content="完整 77 樣，可搜尋、可分吃的／用的。非官方整理。">
+<meta name="theme-color" content="#2E144A">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --ground:#F4F1F7; --surface:#FFFFFF; --ink:#24172F; --muted:#6C6180; --line:#E3DCEA;
+  --brand:#2E144A; --brand-ink:#FFF6E4; --gold:#E2B44E; --gold-ink:#4A3200;
+  --sale:#C0283F; --chip:#ECE6F2; --chip-on:#2E144A; --chip-on-ink:#FFF6E4;
+  --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#15101C; --surface:#1F1829; --ink:#F1EAF7; --muted:#A59AB5; --line:#352B42;
+    --brand:#2E144A; --brand-ink:#FFF6E4; --gold:#E2B44E; --gold-ink:#2A1C00;
+    --sale:#FF7088; --chip:#2B2238; --chip-on:#E2B44E; --chip-on-ink:#24172F;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#15101C; --surface:#1F1829; --ink:#F1EAF7; --muted:#A59AB5; --line:#352B42;
+  --sale:#FF7088; --chip:#2B2238; --chip-on:#E2B44E; --chip-on-ink:#24172F; --gold-ink:#2A1C00;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 15px/1.55 var(--font);
+  padding-top:env(safe-area-inset-top,0px)}
+.wrap{max-width:720px;margin:0 auto;padding-inline:16px}
+
+/* 上方紫色帶：品牌＋這一檔 */
+.top{background:var(--brand);color:var(--brand-ink);padding-block:18px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.08em}
+.brand img{width:40px;height:40px;border-radius:50%}
+.brand a{color:inherit;text-decoration:none}
+h1{margin:14px 0 6px;font-size:clamp(24px,6.4vw,32px);font-weight:900;line-height:1.25;text-wrap:balance}
+h1 .gold{color:var(--gold)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;opacity:.92}
+.meta b{color:var(--gold);font-weight:700}
+.rule{margin:8px 0 0;font-size:13px;opacity:.75}
+
+.note{margin:14px 0 0;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  font-size:13px;color:var(--muted)}
+.note strong{color:var(--ink)}
+
+/* 黏在上方的篩選列 */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);
+  padding-block:12px 10px;border-bottom:1px solid var(--line)}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);
+  border-radius:10px;padding:0 12px}
+.search svg{flex:none;color:var(--muted)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);
+  font:inherit;font-size:16px;padding:10px 0}
+.search:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 30%,transparent)}
+.clear{border:0;background:none;color:var(--muted);font-size:20px;line-height:1;padding:4px;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.seg{display:flex;background:var(--chip);border-radius:999px;padding:3px}
+.seg button,.chip{border:0;font:inherit;font-size:14px;font-weight:500;color:var(--ink);background:transparent;
+  border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink)}
+.chip{background:var(--chip)}
+.seg button small{opacity:.7;font-size:12px;margin-left:3px}
+select{font:inherit;font-size:14px;color:var(--ink);background:var(--chip);border:0;border-radius:999px;
+  padding:6px 10px;margin-left:auto}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.count{font-size:13px;color:var(--muted);margin:10px 0 0}
+
+/* 清單 */
+ul{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.name{font-weight:700;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+.sub{grid-column:1;font-size:13px;color:var(--muted)}
+.cond{grid-column:1/-1;font-size:12.5px;color:var(--muted);line-height:1.5}
+.cond:empty{display:none}
+.price{grid-row:1/span 2;grid-column:2;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.was{font-size:13px;color:var(--muted)}
+.was s{text-decoration-thickness:1.5px}
+.now{font-size:24px;font-weight:900;color:var(--sale);line-height:1.15}
+.now small{font-size:12px;font-weight:500;color:var(--muted);margin-left:2px}
+.tag{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px;
+  background:var(--gold);color:var(--gold-ink)}
+mark{background:color-mix(in srgb,var(--gold) 45%,transparent);color:inherit;border-radius:3px}
+.empty{padding:40px 0;text-align:center;color:var(--muted)}
+
+footer{padding-block:28px 40px;font-size:13px;color:var(--muted)}
+footer p{margin:0 0 8px}
+@media (prefers-reduced-motion:no-preference){.chip,.seg button{transition:background .15s,color .15s}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><a href="../"><img src="../logo.png" alt=""></a><a href="../">買了啦</a></div>
+    <h1>好市多 本檔特價<br><span class="gold">完整 77 樣清單</span></h1>
+    <div class="meta"><span>檔期 <b>12/21～1/17</b></span><span>吃的 30 樣</span><span>用的 47 樣</span></div>
+    <p class="rule">會員優惠到 1/17｜賣場售價（標「線上」的是網購價）｜「平日限定」只到 1/15、週六日不適用｜數量有限、售完為止</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="note"><strong>非官方整理，與賣場無合作。</strong>價格照賣場 DM 整理，以賣場現場標示為準；部分分店可能沒賣。只收直接降價、買一送一和多件優惠。</p>
+</div>
+
+<div class="bar">
+  <div class="wrap">
+    <label class="search" for="q">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="搜尋品名，例如：牛奶、衛生紙" autocomplete="off" enterkeyhint="search">
+      <button class="clear" id="clr" type="button" aria-label="清除搜尋" hidden>×</button>
+    </label>
+    <div class="row">
+      <div class="seg" role="group" aria-label="分類">
+        <button type="button" data-g="all" aria-pressed="true">全部</button>
+        <button type="button" data-g="eat" aria-pressed="false">吃的<small>30</small></button>
+        <button type="button" data-g="use" aria-pressed="false">用的<small>47</small></button>
+      </div>
+      <button type="button" class="chip" data-k="bogo" aria-pressed="false">只看買一送一</button>
+      <select id="sort" aria-label="排序">
+        <option value="dm">照 DM 頁序</option>
+        <option value="off">折扣多的先</option>
+        <option value="low">價格低的先</option>
+      </select>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
+</div>
+
+<main class="wrap">
+  <ul id="list"></ul>
+  <p class="empty" id="empty" hidden></p>
+</main>
+
+<footer class="wrap">
+  <p>資料來源：好市多官方會員優惠 PDF（優惠期間 2026/12/21～2027/1/17），每樣價格都由兩次獨立讀取核對、並對過官網商品編號；酒與沒有標價的折扣（米其林輪胎、隱形眼鏡買二盒省、豬里肌每公斤省）沒有收。整理日期 2026/12/17。</p>
+  <p>發現價格寫錯？到影片留言告訴我們，確認後 24 小時內更正。</p>
+  <p>品名已拿掉包裝上的功效字；萬家福線上商城（網購）的優惠沒有收進來。</p>
+  <p><a href="../" style="color:inherit">買了啦・各賣場特價清單</a></p>
+</footer>
+
+<script>
+const D = [{"n":"中祥 啵啵脆酸奶洋蔥口味","s":"每包45公克, 16包入","g":"eat","k":"cut","o":299,"p":239.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"平日限定：週一～週五，到 1/15，週六日不適用","pg":1,"r":0.799},{"n":"富里鄉農會 富麗有機白米","s":"每包1.5公斤 3包入","g":"eat","k":"cut","o":479,"p":379.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"平日限定：週一～週五，到 1/15，週六日不適用","pg":1,"r":0.791},{"n":"Canadian Vita 西洋參片","s":"227公克（專案售價）","g":"use","k":"sale","o":null,"p":1079.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"平日限定：週一～週五，到 1/15，週六日不適用","pg":1,"r":1.0},{"n":"紀文 冷凍關東煮","s":"共1.11公斤","g":"eat","k":"cut","o":399,"p":319.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"平日限定：週一～週五，到 1/15，週六日不適用","pg":1,"r":0.799},{"n":"惠而浦 25公升微電腦觸控式微波爐","s":"型號 WMWE250B","g":"use","k":"cut","o":2999,"p":2239.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"平日限定：週一～週五，到 1/15，週六日不適用","pg":1,"r":0.747},{"n":"Glad 強力保鮮膜","s":"每捲尺寸約: 30公分 × 43.4公尺(M) 3捲入","g":"use","k":"cut","o":529,"p":419.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"平日限定：週一～週五，到 1/15，週六日不適用","pg":1,"r":0.792},{"n":"3M 細滑牙線棒組合包","s":"盒裝 + 袋裝共 1080 支","g":"use","k":"cut","o":699,"p":555.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"平日限定：週一～週五，到 1/15，週六日不適用","pg":1,"r":0.794},{"n":"日本今治 純棉浴巾","s":"尺寸約 70 × 130公分","g":"use","k":"cut","o":465,"p":349.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"平日限定：週一～週五，到 1/15，週六日不適用","pg":1,"r":0.751},{"n":"倍淨 豆腐貓砂原味","s":"每包5公升 6包入","g":"use","k":"cut","o":615,"p":485.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"平日限定：週一～週五，到 1/15，週六日不適用","pg":1,"r":0.789},{"n":"TCL 65吋 MINILED顯示器","s":"型號 65C6K","g":"use","k":"cut","o":24989,"p":19989.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":2,"r":0.8},{"n":"Sony 3.1聲道劇院組","s":"型號 HT-B500","g":"use","k":"cut","o":11799,"p":9399.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":2,"r":0.797},{"n":"Sharp 457公升左右開五門冰箱","s":"型號 SJ-MW45CT-S","g":"use","k":"cut","o":42699,"p":34159.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":2,"r":0.8},{"n":"Anker 70W GAN 急速充電器 白色 / 黑色","s":"2入組","g":"use","k":"cut","o":1399,"p":1099.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":2,"r":0.786},{"n":"ALC I11 車用多媒體盒","s":"","g":"use","k":"cut","o":5359,"p":4269.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":2,"r":0.797},{"n":"飛利浦 全自動義式咖啡機","s":"型號 EP2331","g":"use","k":"cut","o":16399,"p":12999.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":2,"r":0.793},{"n":"伊萊克斯 12L定頻清淨除濕機","s":"型號 ED1251DD","g":"use","k":"cut","o":12699,"p":9699.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":2,"r":0.764},{"n":"TETSU 窒化鐵製炒鍋","s":"直徑30公分","g":"use","k":"cut","o":2239,"p":1739.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":3,"r":0.777},{"n":"飛利浦 氣炸鍋附雙層架","s":"型號 NA341","g":"use","k":"cut","o":6899,"p":5499.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":3,"r":0.797},{"n":"Life Comfort 厚絨保暖隨意毯","s":"尺寸約: 152 × 177公分","g":"use","k":"cut","o":485,"p":369.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":3,"r":0.761},{"n":"Outdoorbase 成人羽絨睡袋","s":"","g":"use","k":"cut","o":2999,"p":2379.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":3,"r":0.793},{"n":"舒特膚 潤膚霜","s":"550公克","g":"use","k":"cut","o":429,"p":329.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":3,"r":0.767},{"n":"AHC 玻尿酸精華液","s":"每瓶30毫升, 2瓶入","g":"use","k":"cut","o":769,"p":599.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":3,"r":0.779},{"n":"橘子工坊 超濃縮天然浴廁清潔劑","s":"480毫升 + 補充包450毫升 × 4入","g":"use","k":"cut","o":419,"p":329.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":3,"r":0.785},{"n":"舒潔 三層抽取式衛生紙","s":"每包120抽 24包入","g":"use","k":"cut","o":519,"p":399.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":3,"r":0.769},{"n":"Panasonic ENELOOP 充電器含電池組","s":"","g":"use","k":"cut","o":1239,"p":989.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":4,"r":0.798},{"n":"FEIT 15W LED 球泡燈 白光 / 黃光","s":"皆為4入","g":"use","k":"cut","o":439,"p":339.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":4,"r":0.772},{"n":"幫寶適 一級幫紙尿褲","s":"S 232片／M 186片／L 156片／XL 124片","g":"use","k":"cut","o":1349,"p":999.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":4,"r":0.741},{"n":"幫寶適 一級幫拉拉褲","s":"L 144片／XL 116片／XXL 93片／3XL 93片","g":"use","k":"cut","o":1349,"p":1079.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":4,"r":0.8},{"n":"StriVectin 眼霜","s":"30毫升 + 7毫升","g":"use","k":"cut","o":1699,"p":1299.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":4,"r":0.765},{"n":"Vital Proteins 膠原蛋白粉","s":"680公克","g":"use","k":"cut","o":1099,"p":859.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":4,"r":0.782},{"n":"Arm & Hammer 多功能小蘇打粉","s":"6.12公斤","g":"use","k":"cut","o":319,"p":255.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":4,"r":0.799},{"n":"BOLD 4合1洗衣膠囊淡雅花香","s":"110顆入","g":"use","k":"cut","o":689,"p":549.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":4,"r":0.797},{"n":"克寧 銀養高鈣全效奶粉","s":"1.9公斤","g":"eat","k":"cut","o":789,"p":629.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":5,"r":0.797},{"n":"韓味不二 海苔酥","s":"每袋80公克 4袋入","g":"eat","k":"cut","o":399,"p":319.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":5,"r":0.799},{"n":"龍口 有機粉絲","s":"每包420公克 2包入","g":"eat","k":"cut","o":299,"p":239.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":5,"r":0.799},{"n":"韓味不二 鹽烤海苔","s":"每盒36入 共180公克","g":"eat","k":"cut","o":399,"p":319.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":5,"r":0.799},{"n":"明治 貓熊夾心餅乾組","s":"每包35公克 36包入","g":"eat","k":"cut","o":539,"p":429.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":5,"r":0.796},{"n":"費列羅 金莎","s":"每包3顆 16包入","g":"eat","k":"cut","o":539,"p":429.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":5,"r":0.796},{"n":"西雅圖 二合一咖啡","s":"每包21公克 100包入","g":"eat","k":"cut","o":749,"p":599.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":5,"r":0.8},{"n":"TWININGS 英倫早餐茶","s":"每包2公克 100包入","g":"eat","k":"cut","o":559,"p":439.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":5,"r":0.785},{"n":"TWININGS 伯爵茶","s":"每包2公克 100包入","g":"eat","k":"cut","o":669,"p":529.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":5,"r":0.791},{"n":"米森 有機黑糖老薑茶","s":"每包20克 36包入","g":"eat","k":"cut","o":439,"p":345.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":6,"r":0.786},{"n":"GILIYUAN 有機甘栗仁","s":"每包100公克 10包入","g":"eat","k":"cut","o":329,"p":259.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":6,"r":0.787},{"n":"Swiss Miss 香醇巧克力即溶可可粉","s":"每包31公克, 50包入","g":"eat","k":"cut","o":389,"p":299.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":6,"r":0.769},{"n":"樂天 優格風味碳酸飲","s":"每瓶250毫升 30瓶入","g":"eat","k":"cut","o":439,"p":349.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":6,"r":0.795},{"n":"石安牧場 醇鮮奶雞蛋布丁","s":"每個130公克 12個入","g":"eat","k":"cut","o":359,"p":289.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":6,"r":0.805},{"n":"卡迪那 95℃鮮脆薯條","s":"每包60公克 10包入","g":"eat","k":"cut","o":309,"p":245.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":6,"r":0.793},{"n":"老楊 鹹蛋黃餅","s":"640公克","g":"eat","k":"cut","o":259,"p":205.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":6,"r":0.792},{"n":"老協珍 冷凍鮮味小卷炊粉","s":"3070公克","g":"eat","k":"cut","o":649,"p":519.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":6,"r":0.8},{"n":"BINGGRAE 香蕉／草莓牛奶（保久調味乳）","s":"每瓶200毫升, 皆為24瓶入","g":"eat","k":"cut","o":639,"p":509.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":6,"r":0.797},{"n":"卜蜂 冷凍無骨香酥雞","s":"每包800公克 3包入","g":"eat","k":"cut","o":539,"p":429.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":7,"r":0.796},{"n":"十樂 冷藏豚骨拉麵","s":"每包210公克 6包入","g":"eat","k":"cut","o":259,"p":199.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":7,"r":0.768},{"n":"紅龍 冷凍牛肉捲","s":"每個220公克, 6個入","g":"eat","k":"cut","o":389,"p":309.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":7,"r":0.794},{"n":"科克蘭 ASC 冷藏金目鱸魚排","s":"秤重商品・價格為每公斤","g":"eat","k":"cut","o":499,"p":399.0,"si":null,"a":null,"rg":false,"mt":"","u":"公斤","c":"","pg":7,"r":0.8},{"n":"冷凍胭脂蝦仁","s":"280公克","g":"eat","k":"cut","o":599,"p":479.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":7,"r":0.8},{"n":"科克蘭 新鮮藍莓可麗餅","s":"8入","g":"eat","k":"cut","o":399,"p":319.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":7,"r":0.799},{"n":"科克蘭 皮塔口袋餅","s":"9片入","g":"eat","k":"cut","o":299,"p":239.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":7,"r":0.799},{"n":"卜蜂／大成 台灣雞清胸肉真空包","s":"秤重商品・價格為每公斤","g":"eat","k":"cut","o":215,"p":170.0,"si":null,"a":null,"rg":false,"mt":"","u":"公斤","c":"","pg":7,"r":0.791},{"n":"愛喜雅 黑缶貓主食軟包兩種口味","s":"每包70公克 24包入","g":"use","k":"cut","o":499,"p":399.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":7,"r":0.8},{"n":"歐姆龍 電子血壓計","s":"","g":"use","k":"cut","o":3799,"p":2999.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":8,"r":0.789},{"n":"Schiff 益節加強型迷你錠(食品)","s":"60錠","g":"use","k":"cut","o":1385,"p":1105.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":8,"r":0.798},{"n":"沖繩薑黃堂 琥金發酵薑黃錠","s":"每包5錠 140包入","g":"use","k":"cut","o":845,"p":675.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":8,"r":0.799},{"n":"正官庄 28D高麗蔘活力飲","s":"每瓶100毫升 20瓶入","g":"use","k":"cut","o":949,"p":749.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":8,"r":0.789},{"n":"顧可飛 黃金比例金盞花葉黃素 + 紅藻蝦紅素軟膠囊","s":"130粒","g":"use","k":"cut","o":959,"p":759.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":8,"r":0.791},{"n":"善存 3效順暢益生菌 粉末顆粒","s":"90包入","g":"use","k":"cut","o":1299,"p":1039.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"","pg":8,"r":0.8},{"n":"宏裕行 冷凍花枝蝦捲","s":"每盒500公克 2盒入","g":"eat","k":"cut","o":669,"p":549.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"僅限好市多線上購物（網購價）","pg":9,"r":0.821},{"n":"來復易 復健褲 內褲型 成人紙尿褲","s":"M 64片／L 56片／XL 48片","g":"use","k":"cut","o":1299,"p":1035.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"僅限好市多線上購物（網購價）","pg":9,"r":0.797},{"n":"舒潔 三層抽取式衛生紙","s":"每包120抽 64包入","g":"use","k":"cut","o":1439,"p":1100.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"僅限好市多線上購物（網購價）","pg":9,"r":0.764},{"n":"勝昌 金門一條根精油貼布","s":"100片入","g":"use","k":"cut","o":739,"p":589.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"僅限好市多線上購物（網購價）","pg":9,"r":0.797},{"n":"威德 益生菌保護力配方","s":"每包3公克, 60包入","g":"use","k":"cut","o":1599,"p":1279.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"僅限好市多線上購物（網購價）","pg":9,"r":0.8},{"n":"嘉實多 極致 5W-30 全合成機油","s":"每瓶1公升, 12瓶入","g":"use","k":"cut","o":2999,"p":2399.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"僅限好市多線上購物（網購價）","pg":9,"r":0.8},{"n":"Panasonic 高階充電器含電池組","s":"AA × 4顆＋AAA × 2顆（型號 BQ-CC55TW）","g":"use","k":"cut","o":2199,"p":1759.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"僅限好市多線上購物（網購價）","pg":9,"r":0.8},{"n":"LA BELLE 300織純棉刺繡被套床包四件組（雙人）","s":"雙人","g":"use","k":"cut","o":3199,"p":2549.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"僅限好市多線上購物（網購價）","pg":9,"r":0.797},{"n":"LA BELLE 300織純棉刺繡被套床包四件組（雙人加大）","s":"雙人加大","g":"use","k":"cut","o":3399,"p":2699.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"僅限好市多線上購物（網購價）","pg":9,"r":0.794},{"n":"LA BELLE 300織純棉刺繡被套床包四件組（雙人特大）","s":"雙人特大","g":"use","k":"cut","o":3799,"p":2999.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"僅限好市多線上購物（網購價）","pg":9,"r":0.789},{"n":"0.66 克拉祖母綠切割鑽石項鍊","s":"14K白K金 / VS2/I","g":"use","k":"cut","o":59999,"p":47999.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"僅限好市多線上購物（網購價）","pg":9,"r":0.8},{"n":"象印 不鏽鋼真空保溫壺","s":"容量約1.9公升","g":"use","k":"cut","o":1199,"p":929.0,"si":null,"a":null,"rg":false,"mt":"","u":"件","c":"僅限好市多線上購物（網購價）","pg":9,"r":0.775}];
+const $ = s => document.querySelector(s);
+const st = {q:'', g:'all', bogo:false, sort:'dm'};
+const h = h0 => (h0 || '').replace(/^#/, '');
+if (['eat','use'].includes(h(location.hash))) st.g = h(location.hash);
+
+const num = v => typeof v === 'string' ? v : (Math.round(v * 10) / 10).toString();
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hi(text, q){
+  const t = esc(text);
+  if (!q) return t;
+  const words = q.split(/\s+/).filter(Boolean).map(w => esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  return words.length ? t.replace(new RegExp('(' + words.join('|') + ')', 'gi'), '<mark>$1</mark>') : t;
+}
+function price(it){
+  const unit = it.u ? `<small>元/${esc(it.u)}</small>` : '<small>元</small>';
+  if (it.k === 'cut') {
+    const off = (it.r * 10).toFixed(1).replace(/\.0$/, '');
+    return `<div class="was">原價 <s>${num(it.o)}</s></div><div class="now">${num(it.p)}${unit}</div><span class="tag">${off} 折${it.rg ? '起' : ''}</span>`;
+  }
+  if (it.k === 'sale') return `<div class="now">${num(it.p)}${unit}</div><span class="tag">特價</span>`;
+  const was = it.si ? `<div class="was">單件 ${num(it.si)}</div>` : '';
+  const now = it.a ? `<div class="now"><small>平均</small>${num(it.a)}${unit}</div>` : '';
+  return `${was}${now}<span class="tag">${it.k === 'multi' ? esc(it.mt) : '買一送一'}</span>`;
+}
+function eff(it){ return (it.k === 'cut' || it.k === 'sale') ? it.p : (it.a || it.si || 0); }
+
+function render(){
+  const q = st.q.trim().toLowerCase();
+  const words = q.split(/\s+/).filter(Boolean);
+  let rows = D.filter(it => (st.g === 'all' || it.g === st.g) && (!st.bogo || it.k === 'bogo')
+    && words.every(w => (it.n + ' ' + it.s).toLowerCase().includes(w)));
+  if (st.sort === 'off') rows = rows.slice().sort((a, b) => a.r - b.r || a.pg - b.pg);
+  if (st.sort === 'low') rows = rows.slice().sort((a, b) => eff(a) - eff(b));
+  $('#list').innerHTML = rows.map(it => `<li class="item">
+    <div class="name">${hi(it.n, st.q.trim())}</div>
+    <div class="price">${price(it)}</div>
+    <div class="sub">${esc(it.s)}${it.s ? '・' : ''}DM 第 ${it.pg} 頁</div>
+    <div class="cond">${esc(it.c)}</div></li>`).join('');
+  $('#count').textContent = `顯示 ${rows.length} 樣` + (rows.length < D.length ? `（共 ${D.length} 樣）` : '');
+  const e = $('#empty');
+  e.hidden = rows.length > 0;
+  if (!rows.length) e.textContent = q ? `找不到「${st.q.trim()}」，換個字試試，或切回「全部」。` : '這個分類沒有東西。';
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === st.g));
+  document.querySelector('[data-k="bogo"]').setAttribute('aria-pressed', st.bogo);
+  $('#clr').hidden = !st.q;
+}
+$('#q').addEventListener('input', e => { st.q = e.target.value; render(); });
+$('#clr').addEventListener('click', () => { st.q = ''; $('#q').value = ''; $('#q').focus(); render(); });
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  st.g = b.dataset.g; history.replaceState(null, '', st.g === 'all' ? location.pathname : '#' + st.g); render();
+}));
+document.querySelector('[data-k="bogo"]').addEventListener('click', () => { st.bogo = !st.bogo; render(); });
+// 10-08 Benson：這檔沒有買一送一（好市多）就不顯示這顆按鈕
+if (!D.some(it => it.k === 'bogo')) document.querySelector('[data-k="bogo"]').style.display = 'none';
+$('#sort').addEventListener('change', e => { st.sort = e.target.value; render(); });
+render();
+</script>
+</body>
+</html>
